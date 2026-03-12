@@ -1,0 +1,35 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-5">
+    <h3>Change recipe: {{ recipe.title }}</h3>
+    <hr>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label class="form-label">Title:</label>
+            {{ form.title }} 
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description:</label>
+            {{ form.description }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Image:</label>
+            {% if recipe.image %}
+                <div class="mb-2">
+                    <img src="{{ recipe.image.url }}" width="100" class="rounded shadow-sm">
+                </div>
+            {% endif %}
+            {{ form.image }}
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary px-4">SAVE</button>
+            <a href="/recipes/" class="btn btn-secondary shadow-sm">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

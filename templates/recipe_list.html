@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ recipe.title }} | Recipe Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .detail-img {
+            max-height: 500px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .recipe-content {
+            white-space: pre-line; /* Matndagi qator tashlashlarni (Enter) saqlaydi */
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-light bg-white shadow-sm mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">RecipeBook</a>
+              <form class="d-flex" role="search" action="/search" method="get" >
+                <input type="text" name="search" placeholder="Search recipes..." class="form-control me-2">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            {% for i in all_recipes %}
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+                    
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" class="detail-img" alt="{{ i.title }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/800x400?text=No+Image+Available" class="detail-img">
+                    {% endif %}
+
+                    <div class="card-body p-4 p-md-5">
+                        <h1 class="fw-bold display-5 mb-3">{{ i.title }}</h1>
+                        
+                        <div class="d-flex gap-3 mb-4">
+                            <span class="badge bg-primary px-3 py-2 rounded-pill">Delicious</span>
+                            <span class="badge bg-success px-3 py-2 rounded-pill">Homemade</span>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h3 class="fw-bold mb-3">Instructions</h3>
+                        <div class="recipe-content text-secondary fs-5 leading-relaxed">
+                            {{ i.description }}
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 p-4 p-md-5 pt-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Added to RecipeBook</small>
+                            <div>
+                                <button class="btn btn-light border me-2">Share</button>
+                                <a href="/" class="btn btn-primary px-4">Home Page</a>
+                            </div>
+                            <div class="actions">
+                                <button class="btn btn-update" title="Update"> 
+                                    <a href="/recipe/update/{{i.id}}"><i class="fa-solid fa-pen-to-square"></i></a>
+                                </button>
+                                <button class="btn btn-delete" title="Delete">
+                                    <a href="/recipe/delete/{{i.id}}"><i class="fa-solid fa-trash-can"></i></a>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

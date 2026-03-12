@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeBook Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+        }
+
+        .card {
+            border-radius: 4px;
+        }
+
+        .table thead th {
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #edf2f4;
+        }
+
+        .btn-add {
+            background-color: #417690;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #315a6e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid py-3 px-4 shadow-sm"
+        style="background-color: #e3f2fd !important; border-bottom: 1px solid #dee2e6;">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="h5 m-0 fw-bold" style="color: #1976d2;">RecipeBook Administration</h1>
+            <div class="small">
+                WELCOME, <strong>{{ user.username|upper }}</strong>.
+                <a href="logout/" class="fw-bold ms-2 text-decoration-none" style="color: #dc3545;">LOG OUT</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid py-2 px-4 mb-4 shadow-sm"
+        style="background-color: #f8f9fa !important; border-bottom: 1px solid #e9ecef;">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none" style="color: #79aec8;">Home</a>
+                </li>
+                <li class="breadcrumb-item"><a href="#" class="text-decoration-none" style="color: #79aec8;">Recipes</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Recipe</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="container-fluid px-4 mt-2">
+        <div class="row">
+
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header text-white fw-bold py-2"
+                        style="background-color: #417690; font-size: 0.8rem;">
+                        MY MODELS
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-2 border-0">
+                            <span class="small fw-bold text-secondary">Recipes</span>
+                            <a href="/add_recipe/" class="text-decoration-none fw-bold" style="color: #447e9b;">+
+                                Add</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="text-secondary m-0" style="font-weight: 400;">Select recipe to change</h5>
+                    <a href="/add_recipe/" class="btn btn-sm px-3 text-white fw-bold shadow-sm btn-add">
+                        ADD RECIPE +
+                    </a>
+                </div>
+
+
+                <h2 style="color: #447e9b; font-weight: normal; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                    Recipe Administration
+                </h2>
+
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <td valign="top" width="65%" style="padding-right: 30px;">
+                            <h4 style="color: #666;">Select recipe to change</h4>
+
+                            <table border="0" width="100%" cellpadding="10"
+                                style="border-collapse: collapse; background: white; border: 1px solid #ddd;">
+                                <thead>
+                                    <tr bgcolor="#f8f9fa" style="border-bottom: 2px solid #eee;">
+                                        <th align="left" style="font-size: 12px; color: #999;">ID</th>
+                                        <th align="left" style="font-size: 12px; color: #999;">TITLE</th>
+                                        <th align="left" style="font-size: 12px; color: #999;">IMAGE</th>
+                                        <th align="center" style="font-size: 12px; color: #999;">ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for recipe in recipes %}
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td>{{ recipe.id }}</td>
+                                        <td>
+                                            <a href="/recipe/{{ recipe.id }}/change/"
+                                                style="color: #447e9b; text-decoration: none; font-weight: bold;">
+                                                {{ recipe.title }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            {% if recipe.image %}
+                                            <img src="{{ recipe.image.url }}" width="35" height="35"
+                                                style="border-radius: 4px; object-fit: cover;">
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="/recipe/{{ recipe.id }}/delete/" title="O'chirish">
+                                                <img src="https://cdn-icons-png.flaticon.com/512/1214/1214428.png"
+                                                    width="16" height="16" border="0">
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                            <p style="font-size: 12px; color: #999; margin-top: 10px;">{{ recipes|length }} recipes</p>
+                        </td>
+
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
